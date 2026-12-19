@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carioca Roleplay</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#040406;--mar:#1b050b;--areia:#ffe3a8;--sol:#ffb000;--rosa:#ff1e42;--verde:#19d98b;--vermelho:#ff1628}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#040406;color:#fff;font:400 16px/1.55 Barlow,sans-serif;overflow-x:hidden}
+#fundo-preto-vermelho{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+radial-gradient(circle at 18% 22%,rgba(255,22,40,.34),transparent 42%),
+radial-gradient(circle at 82% 78%,rgba(195,0,26,.28),transparent 48%),
+radial-gradient(circle at 50% 50%,rgba(110,0,14,.42),#030305 76%);
+animation:pulsoVermelho 6.5s ease-in-out infinite alternate}
+#fundo-preto-vermelho::before{content:"";position:absolute;inset:-40%;background:
+repeating-linear-gradient(125deg,rgba(255,22,40,.11) 0px,rgba(255,22,40,.11) 2px,transparent 2px,transparent 26px),
+conic-gradient(from 0deg at 50% 50%,rgba(255,20,38,.18),transparent 26%,rgba(170,0,22,.2),transparent 62%,rgba(255,38,62,.15));
+animation:varreduraVermelha 16s linear infinite}
+#fundo-preto-vermelho::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,transparent 30%,rgba(0,0,0,.82) 100%)}
+@keyframes pulsoVermelho{
+0%{filter:brightness(.9);transform:scale(1)}
+100%{filter:brightness(1.18);transform:scale(1.05)}
+}
+@keyframes varreduraVermelha{
+0%{transform:rotate(0deg) scale(1)}
+100%{transform:rotate(360deg) scale(1.08)}
+}
+#abertura-site{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at center,rgba(140,8,24,.45),#030305 78%);transition:opacity .65s ease,transform .65s ease,visibility .65s ease}
+#abertura-site.sair{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
+#abertura-site .selo{font:13px Bungee,Impact,sans-serif;letter-spacing:2px;color:var(--vermelho);padding:6px 14px;border:1px solid rgba(255,22,40,.45);border-radius:30px;background:rgba(12,4,8,.8)}
+#abertura-site .titulo-intro{font:clamp(2.2rem,8.5vw,5.4rem) Bungee,Impact,sans-serif;color:#fff;text-shadow:0 4px 0 var(--vermelho),0 0 38px rgba(255,22,40,.75)}
+#abertura-site .sub-intro{font-size:15px;color:var(--areia);opacity:.9}
+#abertura-site .linha-carga{width:min(280px,75vw);height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+#abertura-site .linha-carga i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--vermelho),var(--sol),var(--rosa));transform-origin:left;animation:carregaIntro 1.9s cubic-bezier(.22,.8,.36,1) forwards}
+@keyframes carregaIntro{
+0%{transform:scaleX(0)}
+100%{transform:scaleX(1)}
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+main{position:relative;z-index:2}
+h1,h2,h3,.btn,nav b{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.1}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:16px;align-items:center;padding:12px 16px;background:rgba(8,3,7,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,22,40,.28);overflow-x:auto;white-space:nowrap}
+nav b{color:var(--sol)}
+nav a{color:#fff;text-decoration:none;font-weight:600;transition:color .2s,transform .2s}
+nav a:hover{color:var(--areia);transform:translateY(-1px)}
+#barra{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--vermelho),var(--sol),var(--rosa));z-index:6}
+section{min-height:100vh;padding:90px 18px 60px;max-width:1050px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:22px}
+h1{font-size:clamp(3rem,13vw,8.5rem);text-shadow:0 4px 0 var(--rosa),0 8px 0 #7a1650,0 0 45px var(--vermelho)}
+h2{font-size:clamp(1.9rem,6vw,3.4rem);color:var(--areia);text-shadow:0 0 24px rgba(255,22,40,.55)}
+p{max-width:60ch;text-shadow:0 1px 6px #000}
+.linha{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border:0;border-radius:40px;padding:14px 24px;background:var(--sol);color:var(--noite);cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #9a5b00,0 0 30px rgba(255,176,0,.45);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.alt{background:var(--verde);box-shadow:0 5px 0 #08764a}
+.calcada{height:34px;background:#f2eee4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34'%3E%3Cpath d='M0 10Q20-6 40 10T80 10V24Q60 40 40 24T0 24Z'/%3E%3C/svg%3E") repeat-x;animation:onda 3s linear infinite}
+@keyframes onda{to{-webkit-mask-position:80px 0}}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.painel{background:linear-gradient(150deg,rgba(32,6,14,.92),rgba(6,4,8,.9));border:1px solid rgba(255,35,58,.34);border-radius:20px;padding:22px;transform-style:preserve-3d;transition:transform .12s,box-shadow .3s,border-color .3s}
+.painel:hover{box-shadow:0 20px 60px rgba(255,22,40,.42);border-color:rgba(255,95,115,.6)}
+.painel h3{color:var(--sol);margin-bottom:8px;transform:translateZ(30px)}
+ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(10,5,10,.9);border-left:5px solid var(--vermelho);cursor:pointer;transition:transform .18s,background .2s,border-color .2s}
+li:hover{transform:translateX(4px)}
+li b{font-family:Bungee;color:var(--sol);min-width:30px}
+li.lido{background:rgba(25,217,139,.25);border-left-color:var(--verde)}
+progress{width:100%;height:14px;accent-color:var(--verde)}
+input,select{width:100%;padding:13px;border-radius:12px;border:2px solid var(--mar);background:#fff;color:#111;font:600 16px Barlow,sans-serif;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(255,22,40,.25)}
+#rg{width:100%;max-width:520px;border-radius:18px;box-shadow:0 30px 70px #000;transition:transform .12s}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+footer{text-align:center;padding:30px;background:rgba(5,3,7,.94);border-top:1px solid rgba(255,22,40,.22)}
+.letra-anim{display:inline-block;opacity:0;transform:translateY(20px) scale(.86);filter:blur(5px);transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1),filter .4s cubic-bezier(.2,.8,.2,1)}
+.letra-anim.visivel{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.espaco-anim{display:inline-block;width:.28em}
+.bloco-anim{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.bloco-anim.visivel{opacity:1;transform:translateY(0)}
+.pulso-sutil{animation:flutuarTexto 4.2s ease-in-out infinite}
+@keyframes flutuarTexto{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+.calcada,#fundo-preto-vermelho,#fundo-preto-vermelho::before,.pulso-sutil,#abertura-site .linha-carga i{animation:none}
+#abertura-site{display:none}
+.letra-anim,.bloco-anim{opacity:1;transform:none;filter:none;transition:none}
+}
+#marca{position:fixed;right:10px;bottom:10px;z-index:30;pointer-events:none;font:14px Bungee,Impact,sans-serif;padding:7px 14px;border-radius:30px;border:1px solid var(--vermelho);background:rgba(10,4,8,.82);animation:pulsa 3s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 0 24px var(--vermelho)}}
+#faixa{overflow:hidden;white-space:nowrap;background:var(--vermelho);font:18px Bungee,Impact,sans-serif;padding:10px 0;transform:rotate(-1.5deg)}
+#faixa span{display:inline-block;animation:corre 18s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+.palavra{display:inline-block;white-space:nowrap}
+.painel.bloco-anim{transition:opacity .55s ease,transform .15s,box-shadow .3s,border-color .3s}
+li.bloco-anim.visivel:hover{transform:translateX(4px)}
+#fundo-preto-vermelho.intenso::after{background:radial-gradient(circle at center,rgba(255,0,35,.4),rgba(40,0,6,.75))}
+#abertura-site{animation:some 0s 6s forwards}
+@keyframes some{to{visibility:hidden;pointer-events:none}}
+footer{padding-bottom:70px}
+#rede{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+h1 .letra-anim.visivel,h2 .letra-anim.visivel,h3 .letra-anim.visivel{animation:danca 3.2s ease-in-out var(--d) infinite}
+@keyframes danca{8%{translate:0 -9px;color:var(--sol);text-shadow:0 0 18px var(--vermelho)}18%{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.letra-anim{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="abertura-site" aria-label="Abertura do site">
+<div class="selo">EMPRESA NEXOS</div>
+<div class="titulo-intro">CARIOCA ROLEPLAY</div>
+<div class="sub-intro">A cidade não dorme</div>
+<div class="linha-carga"><i></i></div>
+</div>
+<div id="fundo-preto-vermelho" aria-hidden="true"></div>
+<canvas id="rede" aria-hidden="true"></canvas><canvas id="fx"></canvas><div id="barra"></div><div id="marca">Empresa Nexos</div>
+<nav><b>CARIOCA RP</b><a href="#inicio">Início</a><a href="#entrar">Como entrar</a><a href="#lado">Seu lado</a><a href="#regras">Regras</a><a href="#identidade">Identidade</a></nav>
+<main>
+<section id="inicio">
+<h1 class="anim-letras pulso-sutil" data-delay="18">CARIOCA<br>ROLEPLAY</h1>
+<div class="calcada"></div>
+<p class="anim-letras bloco-anim" data-delay="12">A cidade no estilo FiveM, dentro do Roblox. Escolha seu corre, monte seu personagem e escreva sua história no Rio.</p>
+<div class="linha bloco-anim"><a class="btn convite" href="#">Entrar no Discord</a><button class="btn alt" id="dia">Clima vermelho</button></div>
+<p class="bloco-anim">Toque em qualquer lugar do céu para soltar fogos.</p>
+</section>
+<div id="faixa" aria-hidden="true"><span></span></div>
+<section id="entrar">
+<h2 class="anim-letras" data-delay="22">Do aeroporto à rua</h2>
+<div class="grade">
+<div class="painel bloco-anim"><h3>1. Entre</h3><p>Chegue pelo convite e passe no canal verificar-se.</p></div>
+<div class="painel bloco-anim"><h3>2. Aprenda</h3><p>Leia o tutorial e as regras antes da primeira cena.</p></div>
+<div class="painel bloco-anim"><h3>3. Escolha o time</h3><p>Veja o canal times e decida de que lado vai ficar.</p></div>
+<div class="painel bloco-anim"><h3>4. Jogue</h3><p>Pegue o link-do-jogo e apareça na cidade.</p></div>
+</div>
+<div class="grade">
+<div class="painel bloco-anim"><h3>Carioca News</h3><p>O que aconteceu na cidade, contado por quem estava lá.</p></div>
+<div class="painel bloco-anim"><h3>OLX e Tabela Fipe</h3><p>Anuncie, negocie e confira quanto vale antes de fechar.</p></div>
+<div class="painel bloco-anim"><h3>Eventos e sorteios</h3><p>Fique de olho nos anúncios, enquetes e spoilers.</p></div>
+<div class="painel bloco-anim"><h3>Suporte</h3><p>Dúvida ou problema? Abra atendimento no canal suporte.</p></div>
+</div>
+</section>
+<section id="lado">
+<h2 class="anim-letras" data-delay="22">De que lado você corre?</h2>
+<div class="grade">
+<div class="painel bloco-anim"><h3>Legal</h3><p>Patrulhe, investigue e mantenha a ordem. Inscrição em recrutamento-legal.</p></div>
+<div class="painel bloco-anim"><h3>Ilegal</h3><p>Monte sua facção dentro da história, com ação e consequência. Inscrição em recrutamento-ilegal.</p></div>
+<div class="painel bloco-anim"><h3>Staff e dev</h3><p>Quer cuidar da cidade ou construir ela? Veja o canal seja-staff.</p></div>
+</div>
+</section>
+<section id="regras">
+<h2 class="anim-letras" data-delay="22">Regras do RP</h2>
+<p class="bloco-anim">Toque em cada regra para marcar como lida. <span id="cont">0 de 15</span></p>
+<progress id="prog" max="15" value="0" aria-label="Regras lidas"></progress>
+<ol id="lista"></ol>
+</section>
+<section id="identidade">
+<h2 class="anim-letras" data-delay="22">Tire sua identidade</h2>
+<div class="grade">
+<div class="linha bloco-anim"><input id="nome" maxlength="24" placeholder="Nome do personagem" aria-label="Nome do personagem"><select id="time" aria-label="Lado"><option>Civil</option><option>Legal</option><option>Ilegal</option></select><input id="bairro" maxlength="20" placeholder="Bairro onde mora" aria-label="Bairro"><button class="btn" id="baixar">Baixar identidade</button></div>
+<canvas id="rg" width="700" height="440" class="bloco-anim"></canvas>
+</div>
+</section>
+<footer><a class="btn convite" href="#">Entrar no Discord</a><p style="margin:20px auto 0">Carioca Roleplay. Criado por Empresa Nexos. Projeto de comunidade, sem vínculo com Roblox ou FiveM.</p></footer>
+</main>
+<script>
+const CONVITE="https://discord.gg/CP75VVnFH";
+const $=s=>document.querySelector(s),todos=s=>document.querySelectorAll(s);
+todos(".convite").forEach(a=>{if(CONVITE){a.href=CONVITE;a.target="_blank";a.rel="noopener"}else a.onclick=e=>{e.preventDefault();alert("O convite do Discord ainda não foi configurado.")}});
+
+function prepararLetras(){
+const reduzido=matchMedia("(prefers-reduced-motion:reduce)").matches;
+todos(".anim-letras").forEach(el=>{
+if(el.dataset.preparado)return;
+el.dataset.preparado="1";
+const passo=Number(el.dataset.delay||18);
+let idx=0;
+const caminhar=no=>{
+if(no.nodeType===Node.TEXT_NODE){
+const texto=no.textContent;
+if(!texto)return;
+const frag=document.createDocumentFragment();
+for(const parte of texto.split(/(\s+)/)){
+if(!parte)continue;
+if(/^\s+$/.test(parte)){frag.appendChild(document.createTextNode(" "));continue}
+const palavra=document.createElement("span");
+palavra.className="palavra";
+frag.appendChild(palavra);
+for(const ch of parte){
+const letra=document.createElement("span");
+letra.className=reduzido?"letra-anim visivel":"letra-anim";
+letra.textContent=ch;
+letra.style.setProperty("--d",(idx*70+900)+"ms");
+letra.style.transitionDelay=(idx*passo)+"ms";
+idx++;
+palavra.appendChild(letra);
+}
+}
+no.replaceWith(frag);
+}else if(no.nodeType===Node.ELEMENT_NODE&&no.tagName!=="BR"){
+Array.from(no.childNodes).forEach(caminhar);
+}
+};
+Array.from(el.childNodes).forEach(caminhar);
+});
+}
+
+function revelarElemento(el){
+el.classList.add("visivel");
+el.querySelectorAll(".letra-anim").forEach(l=>l.classList.add("visivel"));
+}
+
+const regras=["Respeite os manos e as minas do RP","Não use informação que seu personagem não sabe","Não force ação sem dar chance de reação","Mantenha o personagem na linha da história","Não controle o personagem do outro","Escreva ações clarinhas","Não invente item do nada","Não leve pro pessoal o que é do RP","Siga o ambiente da cena","Aguarde a vez de geral","Combine conflito antes de rolar","Não faça spam de mensagem","Mantenha a história no trilho","Aceite as consequências das ações","Siga as regras da administração"];
+regras.forEach((t,i)=>{const li=document.createElement("li");li.className="bloco-anim";li.tabIndex=0;li.innerHTML="<b>"+(i+1)+"</b><span>"+t+"</span>";li.onclick=()=>{li.classList.toggle("lido");const n=todos("li.lido").length;$("#prog").value=n;$("#cont").textContent=n+" de 15";if(n===15)for(let k=0;k<6;k++)setTimeout(()=>fogos(Math.random()*innerWidth,Math.random()*innerHeight*.5),k*220)};li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();li.click()}};$("#lista").appendChild(li)});
+
+todos("h3,section p,footer p,li span,nav b,nav a").forEach(el=>{el.classList.add("anim-letras");el.dataset.delay="14"});
+prepararLetras();
+
+function revelarVisiveisAgora(){
+todos(".anim-letras,.bloco-anim").forEach(el=>{
+const r=el.getBoundingClientRect();
+if(r.top<innerHeight*1.05&&r.bottom>-50)revelarElemento(el);
+});
+}
+
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+const obs=new IntersectionObserver(entradas=>{
+entradas.forEach(entry=>{
+if(entry.isIntersecting){
+revelarElemento(entry.target);
+}else{
+entry.target.classList.remove("visivel");
+entry.target.querySelectorAll(".letra-anim").forEach(l=>l.classList.remove("visivel"));
+}
+});
+},{threshold:.05});
+todos(".anim-letras,.bloco-anim").forEach(el=>obs.observe(el));
+addEventListener("scroll",revelarVisiveisAgora,{passive:true});
+}else{
+todos(".anim-letras,.bloco-anim").forEach(revelarElemento);
+}
+
+const rg=$("#rg"),c=rg.getContext("2d"),numero=Math.floor(100000+Math.random()*900000);
+function desenharRg(){const g=c.createLinearGradient(0,0,700,440);g.addColorStop(0,"#ffe3a8");g.addColorStop(1,"#8ff0c6");c.fillStyle=g;c.fillRect(0,0,700,440);c.strokeStyle="rgba(13,42,82,.15)";c.lineWidth=5;for(let y=100;y<440;y+=34){c.beginPath();for(let x=0;x<=700;x+=10)c.lineTo(x,y+Math.sin(x/30)*10);c.stroke()}c.fillStyle="#0d2a52";c.fillRect(0,0,700,85);c.fillStyle="#ffb000";c.font="36px Bungee,Impact";c.fillText("CARIOCA ROLEPLAY",30,56);c.fillStyle="#0d2a52";c.fillRect(30,120,180,230);c.fillStyle="#ff3d81";c.beginPath();c.arc(120,195,45,0,7);c.fill();c.fillRect(65,255,110,95);[["Nome",$("#nome").value||"Sem nome"],["Lado",$("#time").value],["Bairro",$("#bairro").value||"Sem bairro"],["Registro","RJ-"+numero]].forEach(([k,v],i)=>{c.fillStyle="#0d2a52";c.font="600 20px Barlow,sans-serif";c.fillText(k,245,140+i*68);c.font="800 32px Barlow,sans-serif";c.fillText(v,245,173+i*68,425)});c.font="600 18px Barlow,sans-serif";c.fillText("Documento fictício de roleplay",30,410);c.save();c.globalAlpha=.55;c.font="26px Bungee,Impact";c.textAlign="right";c.fillText("Empresa Nexos",670,412);c.restore()}
+["#nome","#time","#bairro"].forEach(s=>$(s).oninput=desenharRg);desenharRg();document.fonts.ready.then(desenharRg);
+$("#baixar").onclick=()=>{const a=document.createElement("a");a.href=rg.toDataURL("image/png");a.download="identidade-carioca.png";a.click()};
+todos(".painel,#rg").forEach(el=>{el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*16}deg)`};el.onpointerleave=()=>el.style.transform=""});
+const fx=$("#fx"),f=fx.getContext("2d");let faiscas=[],climaIntenso=false;
+function medir(){fx.width=innerWidth;fx.height=innerHeight}medir();
+function fogos(x,y){const h=Math.random()*360;for(let i=0;i<70;i++){const a=i/70*6.283,v=2+Math.random()*4;faiscas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,h})}}
+addEventListener("click",e=>{if(!e.target.closest("a,button,input,select,li,nav,.painel,#rg,#filme,#abertura-site"))fogos(e.clientX,e.clientY)});
+$("#dia").onclick=e=>{climaIntenso=!climaIntenso;$("#fundo-preto-vermelho").classList.toggle("intenso",climaIntenso);e.target.textContent=climaIntenso?"Clima padrão":"Clima vermelho"};
+function efeitos(){f.clearRect(0,0,fx.width,fx.height);faiscas=faiscas.filter(p=>p.v>0);for(const p of faiscas){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.07;p.v-=.014;f.fillStyle=`hsla(${p.h},100%,65%,${Math.max(p.v,0)})`;f.fillRect(p.x,p.y,4,4)}}
+addEventListener("resize",medir);
+function quadro(){requestAnimationFrame(quadro);efeitos();$("#barra").style.width=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100+"%"}
+requestAnimationFrame(quadro);
+$("#faixa span").textContent="CARIOCA ROLEPLAY  /  EMPRESA NEXOS  /  A CIDADE NÃO DORME  /  ".repeat(8);
+function fecharAbertura(){
+const intro=$("#abertura-site");
+if(!intro||intro.classList.contains("sair"))return;
+intro.classList.add("sair");
+revelarVisiveisAgora();
+}
+setTimeout(fecharAbertura,1950);
+$("#abertura-site").onclick=fecharAbertura;
+requestAnimationFrame(revelarVisiveisAgora);
+const rede=$("#rede"),n=rede.getContext("2d"),parado=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,mx=0,my=0;
+const estrelas=Array.from({length:260},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));
+const brasas=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0018,r:1+Math.random()*3}));
+const predios=Array.from({length:36},(_,i)=>({x:i/36,a:.05+Math.random()*.17}));
+function ajustar(){W=rede.width=innerWidth;H=rede.height=innerHeight;if(parado)pintar(0)}
+function pintar(ms){
+const s=ms/1000,cx=W/2+mx*40,hz=H*.68+my*20;
+n.clearRect(0,0,W,H);
+for(const e of estrelas){e.z-=.0025;if(e.z<=.05)e.z=1;const x=cx+e.x/e.z*W*.3,y=H*.4+e.y/e.z*H*.3;n.fillStyle=`rgba(255,200,190,${1-e.z})`;n.fillRect(x,y,(1-e.z)*3,(1-e.z)*3)}
+for(const b of predios){const x=b.x*W+mx*-20,l=W/36-2,a=b.a*H;n.fillStyle="#12030a";n.fillRect(x,hz-a,l,a);n.fillStyle="#ff1e42";n.fillRect(x,hz-a,l,2);n.fillStyle="#ffb000";for(let y=hz-a+8;y<hz-6;y+=12)if(Math.sin(b.x*999+y+Math.floor(s))>.3)n.fillRect(x+l/3,y,3,4)}
+n.strokeStyle="rgba(255,30,66,.55)";n.lineWidth=1;n.beginPath();
+for(let i=-14;i<=14;i++){n.moveTo(cx+i*12,hz);n.lineTo(cx+i*W*.18,H)}
+for(let i=0;i<14;i++){const k=((i+s*1.4)%14)/14,y=hz+(H-hz)*k*k;n.moveTo(0,y);n.lineTo(W,y)}
+n.stroke();
+for(const b of brasas){b.y-=b.v;if(b.y<0){b.y=1;b.x=Math.random()}n.fillStyle=`rgba(255,${80+b.r*40|0},50,${b.y*.8})`;n.beginPath();n.arc(b.x*W+Math.sin(s+b.r*9)*20,b.y*H,b.r,0,7);n.fill()}
+}
+function animar(ms){pintar(ms);requestAnimationFrame(animar)}
+addEventListener("resize",ajustar);
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ajustar();if(!parado)requestAnimationFrame(animar);
+</script>
+</body>
+</html>
